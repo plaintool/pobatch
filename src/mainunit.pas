@@ -745,8 +745,7 @@ var
 implementation
 
 uses Consts, FormSettings, Settings, StringGridHelper, StringHelper, ColorHelper, ControlsHelper,
-  DarkUtils, CheckUpdates, OSUtils,
-  RichMemoHelper, Localize, PascalUtils, BatchOp;
+  DarkUtils, CheckUpdates, OSUtils, RichMemoHelper, Localize, PascalUtils, BatchOp, DialogUtils;
 
   {$R *.lfm}
 
@@ -1793,7 +1792,7 @@ begin
   OldValue := Value;
   Grid.EditorMode := False;
 
-  InputQueryLite(rpluralformtitle, rpluralformenter, Value);
+  TDialogUtils.InputQueryLite(rpluralformtitle, rpluralformenter, Value);
   if (Value = string.empty) and ((OldValue = string.Empty) or (MessageDlg(rdeletepluraltitle, rdeletepluralconfirm,
     mtConfirmation, mbYesNo, 0) <> mrYes)) then
     Exit;
@@ -1891,7 +1890,7 @@ begin
   if Grid.RowCount <= Grid.FixedRows then
     Exit;
 
-  if not InputQueryLite(rgotoentrytitle, rgotoentryprompt, Value, True) then
+  if not TDialogUtils.InputQueryLite(rgotoentrytitle, rgotoentryprompt, Value, True) then
     Exit;
 
   if not TryStrToInt(Value, TargetIndex) then
@@ -5548,7 +5547,7 @@ begin
     SavedCursor := Screen.Cursor;
     Screen.Cursor := crDefault;
     try
-      if not InputQueryLite(rrequiredparamtitle, Format(rrequiredparamprompt, [AName]), Value) then
+      if not TDialogUtils.InputQueryLite(rrequiredparamtitle, Format(rrequiredparamprompt, [AName]), Value) then
       begin
         ResultOk := False;
         Exit;

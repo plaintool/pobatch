@@ -12,7 +12,7 @@ unit LangCodes;
 interface
 
 uses
-  Classes, SysUtils, StringHelper;
+  Classes, SysUtils, DialogUtils;
 
 type
   // Text direction enumeration
@@ -478,8 +478,8 @@ begin
   CodeList := TStringList.Create;
   try
     GetLanguageLists(DisplayList, CodeList);
-    Result := ComboQueryLite('Select language', 'Choose interface language or type a language code', DisplayList,
-      CodeList, ACode, AOptions);
+    Result := TDialogUtils.ComboQueryLite('Select language', 'Choose interface language or type a language code',
+      DisplayList, CodeList, ACode, AOptions);
   finally
     DisplayList.Free;
     CodeList.Free;
@@ -496,7 +496,7 @@ begin
   CodeList := TStringList.Create;
   try
     GetLanguageLists(DisplayList, CodeList);
-    Result := CheckListQueryLite('Select languages', 'Choose interface languages', DisplayList, CodeList, ACodes, AOptions);
+    Result := TDialogUtils.CheckListQueryLite('Select languages', 'Choose interface languages', DisplayList, CodeList, ACodes, AOptions);
   finally
     DisplayList.Free;
     CodeList.Free;

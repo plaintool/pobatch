@@ -159,7 +159,7 @@ resourcestring
 implementation
 
 uses
-  Consts, LangCodes, StringHelper, Localize, PoWrap, OsUtils;
+  Consts, LangCodes, Localize, PoWrap, OsUtils, DialogUtils;
 
   { TBatchOp }
 
@@ -814,7 +814,7 @@ begin
       ReportMessage(rnameconsoleerror, AConfirm);
       Exit;
     end;
-    InputQueryLite(rrenametitle, rrenameprompt, DefaultName);
+    TDialogUtils.InputQueryLite(rrenametitle, rrenameprompt, DefaultName);
     DefaultName := Trim(DefaultName);
   end;
 
