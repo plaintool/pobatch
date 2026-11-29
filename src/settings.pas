@@ -190,7 +190,7 @@ begin
     JSONObj.Add('TranslatorEmail', Form.TranslatorEmail);
 
     // Persist the interface language
-    JSONObj.Add('Language', Localize.Language);
+    JSONObj.Add('Language', Form.LocalizeMenu.CurrentLanguage);
     JSONObj.Add('CustomPoFile', Localize.CustomPoFile);
 
     // Save main font
@@ -662,7 +662,7 @@ begin
         Localize.CustomPoFile := JSONObj.FindPath('CustomPoFile').AsString;
 
       if JSONObj.FindPath('Language') <> nil then
-        Localize.Language := JSONObj.FindPath('Language').AsString;
+        Form.LocalizeMenu.CurrentLanguage := JSONObj.FindPath('Language').AsString;
 
       // Restore the master QA switch
       if JSONObj.FindPath('QAChecksEnabled') <> nil then

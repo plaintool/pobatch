@@ -123,7 +123,6 @@ begin
 
   // Normal GUI mode
   RequireDerivedFormResource := True;
-  Language := TLocalize.GetOSLanguage;
   Application.Title := 'PoBatch';
   Application.Scaled := True;
   {$PUSH}
@@ -135,7 +134,5 @@ begin
   ApplyDarkStyle;
   {$ENDIF}
   Application.CreateForm(TformPoBatch, formPoBatch);
-  TLocalize.ApplicationTranslate(APP_NAME, Language, nil, TLocalize.LoadCustomPoFile(Localize.CustomPoFile));
-  TLocalize.UpdatePackageTranslations(APP_NAME, 'checkupdates', Language, ['CheckUpdates']);
   Application.Run;
 end.

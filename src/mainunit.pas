@@ -41,7 +41,7 @@ uses
   PoWrap,
   PoCheck,
   PoTM,
-  AppDialogs,
+  AppDialogs, LocalizeMenu,
   Translate,
   ConfigManager;
 
@@ -121,36 +121,6 @@ type
     ADelete: TAction;
     AEditTranslationOnly: TAction;
     AUndoChanges: TAction;
-    // Action Languages
-    ALangArabic: TAction;
-    ALangBelarusian: TAction;
-    ALangBulgarian: TAction;
-    ALangChinese: TAction;
-    ALangCzech: TAction;
-    ALangDanish: TAction;
-    ALangDutch: TAction;
-    ALangEnglish: TAction;
-    ALangFinnish: TAction;
-    ALangFrench: TAction;
-    ALangGerman: TAction;
-    ALangGreek: TAction;
-    ALangHebrew: TAction;
-    ALangHindi: TAction;
-    ALangIndonesian: TAction;
-    ALangItalian: TAction;
-    ALangJapanese: TAction;
-    ALangKorean: TAction;
-    ALangPolish: TAction;
-    ALangPortuguese: TAction;
-    ALangPortugueseBrazil: TAction;
-    ALangRomanian: TAction;
-    ALangRussian: TAction;
-    ALangSpanish: TAction;
-    ALangSwedish: TAction;
-    ALangTurkish: TAction;
-    ALangUkrainian: TAction;
-    ALangVietnamese: TAction;
-    ALangCustom: TAction;
     ActionList: TActionList;
     ConfigManager: TConfigManager;
     ContextMacintoshCR: TMenuItem;
@@ -166,6 +136,7 @@ type
     ImageSwitch: TImage;
     LabelSwitch: TLabel;
     ListPath: TListBox;
+    LocalizeMenu: TLocalizeMenu;
     MainMenu: TMainMenu;
     MemoSource: TRichMemo;
     MemoPlural: TRichMemo;
@@ -274,35 +245,6 @@ type
     MenuView: TMenuItem;
     MenuFilePathOpen: TMenuItem;
     MenuLanguage: TMenuItem;
-    MenuArabic: TMenuItem;
-    MenuBelarusian: TMenuItem;
-    MenuBulgarian: TMenuItem;
-    MenuChinese: TMenuItem;
-    MenuCzech: TMenuItem;
-    MenuDanish: TMenuItem;
-    MenuDutch: TMenuItem;
-    MenuEnglish: TMenuItem;
-    MenuFinnish: TMenuItem;
-    MenuFrench: TMenuItem;
-    MenuGerman: TMenuItem;
-    MenuGreek: TMenuItem;
-    MenuHebrew: TMenuItem;
-    MenuHindi: TMenuItem;
-    MenuIndonesian: TMenuItem;
-    MenuItalian: TMenuItem;
-    MenuJapanese: TMenuItem;
-    MenuKorean: TMenuItem;
-    MenuPolish: TMenuItem;
-    MenuPortuguese: TMenuItem;
-    MenuPortugueseBrazil: TMenuItem;
-    MenuRomanian: TMenuItem;
-    MenuRussian: TMenuItem;
-    MenuSpanish: TMenuItem;
-    MenuSwedish: TMenuItem;
-    MenuTurkish: TMenuItem;
-    MenuUkrainian: TMenuItem;
-    MenuVietnamese: TMenuItem;
-    MenuCustom: TMenuItem;
     Pages: TPageControl;
     PanelQA: TPanel;
     PanelTranslation: TPanel;
@@ -369,6 +311,7 @@ type
     procedure ApplicationPropException(Sender: TObject; E: Exception);
     procedure GridMouseMove(Sender: TObject; Shift: TShiftState; X, Y: integer);
     procedure ListPathExit(Sender: TObject);
+    procedure LocalizeMenuLanguageChanged(Sender: TObject; const ALangCode: string);
     { Menu Events }
     procedure MenuViewTranslatePanelClick(Sender: TObject);
     procedure MenuViewHeadersClick(Sender: TObject);
@@ -523,37 +466,6 @@ type
     procedure SettingsFormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure StatusBarMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
     procedure StatusBarMouseMove(Sender: TObject; Shift: TShiftState; X, Y: integer);
-    // Action Languages
-    procedure SetInterfaceLanguage(ALangCode: string = string.Empty);
-    procedure ALangCustomExecute(Sender: TObject);
-    procedure ALangArabicExecute(Sender: TObject);
-    procedure ALangBelarusianExecute(Sender: TObject);
-    procedure ALangBulgarianExecute(Sender: TObject);
-    procedure ALangChineseExecute(Sender: TObject);
-    procedure ALangCzechExecute(Sender: TObject);
-    procedure ALangDanishExecute(Sender: TObject);
-    procedure ALangDutchExecute(Sender: TObject);
-    procedure ALangEnglishExecute(Sender: TObject);
-    procedure ALangFinnishExecute(Sender: TObject);
-    procedure ALangFrenchExecute(Sender: TObject);
-    procedure ALangGermanExecute(Sender: TObject);
-    procedure ALangGreekExecute(Sender: TObject);
-    procedure ALangHebrewExecute(Sender: TObject);
-    procedure ALangHindiExecute(Sender: TObject);
-    procedure ALangIndonesianExecute(Sender: TObject);
-    procedure ALangItalianExecute(Sender: TObject);
-    procedure ALangJapaneseExecute(Sender: TObject);
-    procedure ALangKoreanExecute(Sender: TObject);
-    procedure ALangPolishExecute(Sender: TObject);
-    procedure ALangPortugueseExecute(Sender: TObject);
-    procedure ALangPortugueseBrazilExecute(Sender: TObject);
-    procedure ALangRomanianExecute(Sender: TObject);
-    procedure ALangRussianExecute(Sender: TObject);
-    procedure ALangSpanishExecute(Sender: TObject);
-    procedure ALangSwedishExecute(Sender: TObject);
-    procedure ALangTurkishExecute(Sender: TObject);
-    procedure ALangUkrainianExecute(Sender: TObject);
-    procedure ALangVietnameseExecute(Sender: TObject);
     {%EndRegion}
   private
     FRichEditor: TRichMemoCellEditor;
@@ -809,7 +721,7 @@ begin
   // Initialize components
   SpellSource.DicPath := TOS.GetSettingsDirectory('plaintool', 'dic');
   SpellTranslation.DicPath := TOS.GetSettingsDirectory('plaintool', 'dic');
-
+  LocalizeMenu.AppName := APP_NAME;
   Grid.GridLineColor := TDarkUtils.ThemeColor(clLine, clLineDark);
   Grid.AlternateColor := TDarkUtils.ThemeColor(clLightGray, clLightGrayDark);
   GridHeaders.GridLineColor := TDarkUtils.ThemeColor(clLine, clLineDark);
@@ -914,9 +826,6 @@ begin
 
   // Handle command line parameters
   HandleCommandLineParameters;
-
-  // Set language
-  SetInterfaceLanguage(Localize.Language);
 end;
 
 procedure TformPoBatch.FormDestroy(Sender: TObject);
@@ -2036,292 +1945,6 @@ end;
 
 {%EndRegion}
 
-{%Region -fold Action Languages}
-
-procedure TformPoBatch.SetInterfaceLanguage(ALangCode: string = string.Empty);
-var
-  LangCode: string;
-  PoText: string;
-begin
-  LangCode := ALangCode;
-  PoText := string.Empty;
-
-  ALangArabic.Checked := False;
-  ALangBelarusian.Checked := False;
-  ALangBulgarian.Checked := False;
-  ALangChinese.Checked := False;
-  ALangCzech.Checked := False;
-  ALangDanish.Checked := False;
-  ALangDutch.Checked := False;
-  ALangEnglish.Checked := False;
-  ALangFinnish.Checked := False;
-  ALangFrench.Checked := False;
-  ALangGerman.Checked := False;
-  ALangGreek.Checked := False;
-  ALangHebrew.Checked := False;
-  ALangHindi.Checked := False;
-  ALangIndonesian.Checked := False;
-  ALangItalian.Checked := False;
-  ALangJapanese.Checked := False;
-  ALangKorean.Checked := False;
-  ALangPolish.Checked := False;
-  ALangPortuguese.Checked := False;
-  ALangPortugueseBrazil.Checked := False;
-  ALangRomanian.Checked := False;
-  ALangRussian.Checked := False;
-  ALangSpanish.Checked := False;
-  ALangSwedish.Checked := False;
-  ALangTurkish.Checked := False;
-  ALangUkrainian.Checked := False;
-  ALangVietnamese.Checked := False;
-  ALangCustom.Checked := False;
-
-  if Localize.CustomPoFile <> string.Empty then
-  begin
-    PoText := TLocalize.LoadCustomPoFile(Localize.CustomPoFile);
-    if PoText = string.Empty then
-    begin
-      Localize.CustomPoFile := string.Empty;
-      LangCode := TLocalize.GetOSLanguage;
-    end
-    else
-      LangCode := TLocalize.GetLangCodeFromPoFile(Localize.CustomPoFile);
-  end;
-
-  if (LangCode <> string.Empty) then
-  begin
-    Localize.Language := LangCode;
-    TLocalize.ApplicationTranslate(APP_NAME, TLocalize.DEFAULT_LANG);
-    if not TLocalize.ApplicationTranslate(APP_NAME, Localize.Language, nil, PoText) then
-      Localize.Language := TLocalize.DEFAULT_LANG;
-
-    TLocalize.UpdatePackageTranslations(APP_NAME, 'checkupdates', Localize.Language, ['CheckUpdates']);
-
-    ConfigManager.RelocalizeConfigEditor;
-    Translate.RelocalizeSearchForm;
-
-    // Update form text
-    UpdateInterface;
-  end;
-
-  if Localize.CustomPoFile = string.Empty then
-  begin
-    case Localize.Language of
-      'ar': ALangArabic.Checked := True;
-      'be': ALangBelarusian.Checked := True;
-      'bg': ALangBulgarian.Checked := True;
-      'zh': ALangChinese.Checked := True;
-      'cs': ALangCzech.Checked := True;
-      'da': ALangDanish.Checked := True;
-      'nl': ALangDutch.Checked := True;
-      'en': ALangEnglish.Checked := True;
-      'fi': ALangFinnish.Checked := True;
-      'fr': ALangFrench.Checked := True;
-      'de': ALangGerman.Checked := True;
-      'el': ALangGreek.Checked := True;
-      'he': ALangHebrew.Checked := True;
-      'hi': ALangHindi.Checked := True;
-      'id': ALangIndonesian.Checked := True;
-      'it': ALangItalian.Checked := True;
-      'ja': ALangJapanese.Checked := True;
-      'ko': ALangKorean.Checked := True;
-      'pl': ALangPolish.Checked := True;
-      'pt': ALangPortuguese.Checked := True;
-      'pt-BR': ALangPortugueseBrazil.Checked := True;
-      'ro': ALangRomanian.Checked := True;
-      'ru': ALangRussian.Checked := True;
-      'es': ALangSpanish.Checked := True;
-      'sv': ALangSwedish.Checked := True;
-      'tr': ALangTurkish.Checked := True;
-      'uk': ALangUkrainian.Checked := True;
-      'vi': ALangVietnamese.Checked := True;
-      else
-      // nolang
-    end;
-  end
-  else
-    ALangCustom.Checked := True;
-end;
-
-procedure TformPoBatch.ALangCustomExecute(Sender: TObject);
-begin
-  if not dialogOpen.Execute then
-    Exit;
-
-  Localize.CustomPoFile := dialogOpen.FileName;
-  SetInterfaceLanguage;
-end;
-
-procedure TformPoBatch.ALangArabicExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('ar');
-end;
-
-procedure TformPoBatch.ALangBelarusianExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('be');
-end;
-
-procedure TformPoBatch.ALangBulgarianExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('bg');
-end;
-
-procedure TformPoBatch.ALangChineseExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('zh');
-end;
-
-procedure TformPoBatch.ALangCzechExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('cs');
-end;
-
-procedure TformPoBatch.ALangDanishExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('da');
-end;
-
-procedure TformPoBatch.ALangDutchExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('nl');
-end;
-
-procedure TformPoBatch.ALangEnglishExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('en');
-end;
-
-procedure TformPoBatch.ALangFinnishExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('fi');
-end;
-
-procedure TformPoBatch.ALangFrenchExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('fr');
-end;
-
-procedure TformPoBatch.ALangGermanExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('de');
-end;
-
-procedure TformPoBatch.ALangGreekExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('el');
-end;
-
-procedure TformPoBatch.ALangHebrewExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('he');
-end;
-
-procedure TformPoBatch.ALangHindiExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('hi');
-end;
-
-procedure TformPoBatch.ALangIndonesianExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('id');
-end;
-
-procedure TformPoBatch.ALangItalianExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('it');
-end;
-
-procedure TformPoBatch.ALangJapaneseExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('ja');
-end;
-
-procedure TformPoBatch.ALangKoreanExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('ko');
-end;
-
-procedure TformPoBatch.ALangPolishExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('pl');
-end;
-
-procedure TformPoBatch.ALangPortugueseExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('pt');
-end;
-
-procedure TformPoBatch.ALangPortugueseBrazilExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('pt-BR');
-end;
-
-procedure TformPoBatch.ALangRomanianExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('ro');
-end;
-
-procedure TformPoBatch.ALangRussianExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('ru');
-end;
-
-procedure TformPoBatch.ALangSpanishExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('es');
-end;
-
-procedure TformPoBatch.ALangSwedishExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('sv');
-end;
-
-procedure TformPoBatch.ALangTurkishExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('tr');
-end;
-
-procedure TformPoBatch.ALangUkrainianExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('uk');
-end;
-
-procedure TformPoBatch.ALangVietnameseExecute(Sender: TObject);
-begin
-  Localize.CustomPoFile := string.Empty;
-  SetInterfaceLanguage('vi');
-end;
-
-{%EndRegion}
-
 {%Region -fold Action Batch Operations}
 
 procedure TformPoBatch.ACopySourceTextExecute(Sender: TObject);
@@ -3405,6 +3028,13 @@ procedure TformPoBatch.ListPathExit(Sender: TObject);
 begin
   // Force a full repaint so every selected item picks up the dim color
   ListPath.Invalidate;
+end;
+
+procedure TformPoBatch.LocalizeMenuLanguageChanged(Sender: TObject; const ALangCode: string);
+begin
+  ConfigManager.RelocalizeConfigEditor;
+  Translate.RelocalizeSearchForm;
+  UpdateInterface;
 end;
 
 procedure TformPoBatch.FilterChange(Sender: TObject);
