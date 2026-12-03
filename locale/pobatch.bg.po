@@ -239,7 +239,7 @@ msgstr "Паметът за преводи е деактивиран. Включ
 
 #: batchop.rmemorynotconfigured
 msgid "Translation memory is not configured for the current language pair."
-msgstr "Паметът за преводи не е конфигуриран за текущата езикова пара."
+msgstr "Паметта за преводи не е конфигурирана за текущата езикова двойка."
 
 #: batchop.rmemorytranslatedone
 #, object-pascal-format
@@ -462,7 +462,7 @@ msgid ""
 msgstr ""
 "Файл \"%s\": услугата за превод върна %d редове вместо %d; единичните записи бяха пропуснати.\n"
 "\n"
-"Отговорение:\n"
+"Отговор:\n"
 "%s"
 
 #: batchop.rtranslationlinecountgrid
@@ -473,9 +473,9 @@ msgid ""
 "Response:\n"
 "%s"
 msgstr ""
-"Услугата за превод върна %d редове вместо %d; единичните записи бяха пропуснати.\n"
+"Услугата за превод върна %d реда вместо %d; единичните записи бяха пропуснати.\n"
 "\n"
-"Отговорение:\n"
+"Отговор:\n"
 "%s"
 
 #: consts.rcancelbatchconfirm
@@ -598,7 +598,7 @@ msgstr "Файлът е презареден от диска"
 #: consts.rgotoentryprompt
 msgctxt "consts.rgotoentryprompt"
 msgid "Enter entry number:"
-msgstr "Въведете номера на записа:"
+msgstr "Въведете номер на записа:"
 
 #: consts.rgotoentrytitle
 msgctxt "consts.rgotoentrytitle"
@@ -667,7 +667,7 @@ msgid ""
 "Do you want to try opening it anyway?"
 msgstr ""
 "Файлът \"%s\" има неразпознато разширение.\n"
-"Искате ли да се опитва да се отвори?"
+"Искате ли да опитва да го отвори?"
 
 #: consts.ropenrecentclear
 msgctxt "consts.ropenrecentclear"
@@ -736,7 +736,7 @@ msgid ""
 "The document \"%s\" has been modified.\n"
 "Do you want to save your changes?"
 msgstr ""
-"Документът \"%s\" беше променен.\n"
+"Документът \"%s\" бе променен.\n"
 "Искате ли да запазите промените си?"
 
 #: consts.rsavechangestitle
@@ -874,7 +874,7 @@ msgstr "Zip архиви (*.zip)|*.zip"
 
 #: formsettings.rtmexportnothing
 msgid "No language pairs selected."
-msgstr "Няма избрани езикови пара."
+msgstr "Няма избрани езикови двойки."
 
 #: formsettings.rtmexporttitle
 msgid "Export translation memory"
@@ -901,12 +901,12 @@ msgstr "Импортиране на памет за преводи"
 #: formsettings.rtminvalidpair
 #, object-pascal-format
 msgid "Cannot determine language pair from \"%s\". Expected format: \"xx-yy\"."
-msgstr "Не може да се определи езиковата пара от \"%s\". Очакван формат: \"xx-yy\"."
+msgstr "Не може да се определи езиковата двойка от \"%s\". Очакван формат: \"xx-yy\"."
 
 #: formsettings.rtmreaderror
 #, object-pascal-format
 msgid "Cannot read archive: %s"
-msgstr "Не може да се чете архив: %s"
+msgstr "Не може да чете архив: %s"
 
 #: formsettings.rtmstatsentries
 msgid "Entries"
@@ -1027,7 +1027,7 @@ msgstr "QA проверки включени"
 
 #: tformpobatch.achecknewlines.caption
 msgid "Newline mismatch (leading / trailing)"
-msgstr "ННесъответствие за нов ред (водещ / последващ)"
+msgstr "Несъответствие за нов ред (водещ / следващ)"
 
 #: tformpobatch.acheckplaceholderextra.caption
 msgid "Extra placeholder in translation"
@@ -1230,7 +1230,7 @@ msgstr "Превод на липсващи в файл(ове)"
 
 #: tformpobatch.apathtranslatemissingfrommemory.caption
 msgid "Translate Missing In File(s) From Memory"
-msgstr "Превод на липсващи в файл(ове) от паметта"
+msgstr "Превод на липсващи файл(ове) от паметта"
 
 #: tformpobatch.apathvalidfiles.caption
 msgid "Mark File(s) As Valid"
@@ -1631,7 +1631,7 @@ msgstr "Настройки"
 
 #: tformsettingspobatch.checkproxyauthentication.caption
 msgid "Authentication"
-msgstr "Аутентикация"
+msgstr "Удостоверяване"
 
 #: tformsettingspobatch.checkproxyauthentication.hint
 msgid "Enables login and password authentication for proxy access"
@@ -1724,11 +1724,11 @@ msgstr "Адрес на сървъра-прокси: IP или домейн"
 
 #: tformsettingspobatch.editproxylogin.hint
 msgid "Username used for proxy authentication"
-msgstr "Потребителско име, използвано за аутентикация с прокси"
+msgstr "Потребителско име, използвано за Удостоверяване с прокси"
 
 #: tformsettingspobatch.editproxypassword.hint
 msgid "Password used for proxy authentication"
-msgstr "Парола, използвана за аутентикация с прокси"
+msgstr "Парола, използвана за Удостоверяване с прокси"
 
 #: tformsettingspobatch.edittranslatoremail.hint
 msgid "The translator's email address will be recorded in the translation file when it is saved."
@@ -1769,7 +1769,7 @@ msgstr "Филтри"
 #: tformsettingspobatch.grouptmstorage.caption
 msgctxt "tformsettingspobatch.grouptmstorage.caption"
 msgid "Storage (Right-click grid for actions)"
-msgstr "Съхранение (см. контекстното меню на таблицата за действия)"
+msgstr "Запазване (см. контекстното меню на таблицата за действия)"
 
 #: tformsettingspobatch.grouptranslationmemory.caption
 msgctxt "tformsettingspobatch.grouptranslationmemory.caption"
@@ -1817,7 +1817,7 @@ msgid ""
 "Max Source Length\n"
 "(0 = unlimited)"
 msgstr ""
-"Максимална дължина на изхода\n"
+"Максимална дължина на източника\n"
 "(0 = неограничен)"
 
 #: tformsettingspobatch.labeltmstorage.caption
