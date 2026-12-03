@@ -478,7 +478,11 @@ begin
   except
     on E: Exception do
     begin
-      Log('Error: ' + E.Message);
+      try
+        Log('Error: ' + E.Message);
+      except
+        // Ignore logging errors to preserve the original exception
+      end;
       Result := 1;
     end;
   end;
