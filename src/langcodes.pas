@@ -46,10 +46,12 @@ function GetLanguageDirection(const ACode: string): TLangDirection;
 procedure GetAllPluralForms(AList: TStrings);
 
 // Shows a language selection dialog and returns the chosen ISO code in ACode; returns True on OK.
-function SelectLanguage(var ACode: string; AOptions: TComboQueryOptions = []): boolean;
+function SelectLanguage(var ACode: string; AOptions: TComboQueryOptions = []; ACaption: string = 'Select language';
+  APrompt: string = 'Choose interface language or type a language code'): boolean;
 
 // Shows a multi-languages selection dialog and returns the chosen ISO code in ACode; returns True on OK.
-function SelectLanguages(var ACodes: TStringArray; AOptions: TComboQueryOptions = []): boolean;
+function SelectLanguages(var ACodes: TStringArray; AOptions: TComboQueryOptions = []; ACaption: string = 'Select languages';
+  APrompt: string = 'Choose interface languages'): boolean;
 
 implementation
 
@@ -468,7 +470,8 @@ begin
   end;
 end;
 
-function SelectLanguage(var ACode: string; AOptions: TComboQueryOptions = []): boolean;
+function SelectLanguage(var ACode: string; AOptions: TComboQueryOptions = []; ACaption: string = 'Select language';
+  APrompt: string = 'Choose interface language or type a language code'): boolean;
 var
   DisplayList: TStringList = nil;
   CodeList: TStringList = nil;
@@ -478,15 +481,15 @@ begin
   CodeList := TStringList.Create;
   try
     GetLanguageLists(DisplayList, CodeList);
-    Result := TDialogUtils.ComboQueryLite('Select language', 'Choose interface language or type a language code',
-      DisplayList, CodeList, ACode, AOptions);
+    Result := TDialogUtils.ComboQueryLite(ACaption, APrompt, DisplayList, CodeList, ACode, AOptions);
   finally
     DisplayList.Free;
     CodeList.Free;
   end;
 end;
 
-function SelectLanguages(var ACodes: TStringArray; AOptions: TComboQueryOptions = []): boolean;
+function SelectLanguages(var ACodes: TStringArray; AOptions: TComboQueryOptions = []; ACaption: string = 'Select languages';
+  APrompt: string = 'Choose interface languages'): boolean;
 var
   DisplayList: TStringList = nil;
   CodeList: TStringList = nil;
@@ -496,7 +499,7 @@ begin
   CodeList := TStringList.Create;
   try
     GetLanguageLists(DisplayList, CodeList);
-    Result := TDialogUtils.CheckListQueryLite('Select languages', 'Choose interface languages', DisplayList, CodeList, ACodes, AOptions);
+    Result := TDialogUtils.CheckListQueryLite(ACaption, APrompt, DisplayList, CodeList, ACodes, AOptions);
   finally
     DisplayList.Free;
     CodeList.Free;

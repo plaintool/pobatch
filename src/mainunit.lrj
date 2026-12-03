@@ -20,6 +20,7 @@
 {"hash":315429,"name":"tformpobatch.menufile.caption","sourcebytes":[70,105,108,101],"value":"File"},
 {"hash":98433108,"name":"tformpobatch.menufileopenrecent.caption","sourcebytes":[79,112,101,110,32,82,101,99,101,110,116],"value":"Open Recent"},
 {"hash":310020,"name":"tformpobatch.menuedit.caption","sourcebytes":[69,100,105,116],"value":"Edit"},
+{"hash":354472,"name":"tformpobatch.menupath.caption","sourcebytes":[80,97,116,104],"value":"Path"},
 {"hash":81171332,"name":"tformpobatch.menuformat.caption","sourcebytes":[70,111,114,109,97,116],"value":"Format"},
 {"hash":77524243,"name":"tformpobatch.menuformatqachecks.caption","sourcebytes":[81,65,32,67,104,101,99,107,115],"value":"QA Checks"},
 {"hash":380871,"name":"tformpobatch.menuview.caption","sourcebytes":[86,105,101,119],"value":"View"},

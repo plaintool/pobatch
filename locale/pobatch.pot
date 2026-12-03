@@ -308,6 +308,14 @@ msgstr ""
 msgid "Select file to delete!"
 msgstr ""
 
+#: batchop.rselectlangscaption
+msgid "Select languages"
+msgstr ""
+
+#: batchop.rselectlangsprompt
+msgid "Choose interface languages"
+msgstr ""
+
 #: batchop.rselectrenamemessage
 msgid "Select file(s) to rename!"
 msgstr ""
@@ -1457,6 +1465,10 @@ msgstr ""
 
 #: tformpobatch.menulanguage.caption
 msgid "Language"
+msgstr ""
+
+#: tformpobatch.menupath.caption
+msgid "Path"
 msgstr ""
 
 #: tformpobatch.menutranslate.caption

@@ -705,6 +705,57 @@ object formPoBatch: TformPoBatch
         AutoCheck = True
       end
     end
+    object MenuPath: TMenuItem
+      Caption = 'Path'
+      object MenuPathNewFilesFromPot: TMenuItem
+        Action = APathNewFilesFromPot
+      end
+      object MenuPathRenameFile: TMenuItem
+        Action = APathRenameFiles
+      end
+      object MenuPathDeleteFile: TMenuItem
+        Action = APathDeleteFiles
+      end
+      object Separator25: TMenuItem
+        Caption = '-'
+      end
+      object MenuPathTranslateEmpty: TMenuItem
+        Action = APathTranslateMissing
+      end
+      object MenuPathTranslateMissingFromMemoryInFiles: TMenuItem
+        Action = APathTranslateMissingFromMemory
+      end
+      object MenuPathSyncFilesWithPot: TMenuItem
+        Action = APathSyncFilesWithPot
+      end
+      object MenuPathValidFile: TMenuItem
+        Action = APathValidFiles
+      end
+      object MenuPathCopySource: TMenuItem
+        Action = APathCopySource
+      end
+      object MenuPathClearFuzzy: TMenuItem
+        Action = APathClearFuzzy
+      end
+      object MenuPathClearAll: TMenuItem
+        Action = APathClearAll
+      end
+      object MenuRememberTranslations: TMenuItem
+        Action = APathRemember
+      end
+      object Separator26: TMenuItem
+        Caption = '-'
+      end
+      object MenuPathShowFileInExplorer: TMenuItem
+        Action = APathShowFileInExplorer
+      end
+      object MenuPathRescan: TMenuItem
+        Action = APathRescan
+      end
+      object MenuPathSelectAll: TMenuItem
+        Action = APathSelectAll
+      end
+    end
     object MenuFormat: TMenuItem
       Caption = 'Format'
       object MenuWordWrapGrid: TMenuItem

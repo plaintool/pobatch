@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-20 18:49-0300\n"
+"PO-Revision-Date: 2026-12-03 23:14-0300\n"
 "Last-Translator: plaintool <astverskoy@gmail.com>\n"
 "Language-Team: \n"
 "Language: da\n"
@@ -352,6 +352,14 @@ msgstr "Omdøb filer"
 #: batchop.rselectdeletemessage
 msgid "Select file to delete!"
 msgstr "Vælg fil til sletning!"
+
+#: batchop.rselectlangscaption
+msgid "Select languages"
+msgstr "Vælg sprog"
+
+#: batchop.rselectlangsprompt
+msgid "Choose interface languages"
+msgstr "Vælg grænsefladesprog"
 
 #: batchop.rselectrenamemessage
 msgid "Select file(s) to rename!"
@@ -1542,6 +1550,10 @@ msgstr "https://www.gnu.org/software/gettext/manual"
 #: tformpobatch.menulanguage.caption
 msgid "Language"
 msgstr "Sprog"
+
+#: tformpobatch.menupath.caption
+msgid "Path"
+msgstr "Sti"
 
 #: tformpobatch.menutranslate.caption
 msgctxt "tformpobatch.menutranslate.caption"

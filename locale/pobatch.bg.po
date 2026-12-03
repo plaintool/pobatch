@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-20 18:49-0300\n"
+"PO-Revision-Date: 2026-12-03 23:14-0300\n"
 "Last-Translator: plaintool <astverskoy@gmail.com>\n"
 "Language-Team: \n"
 "Language: bg\n"
@@ -352,6 +352,14 @@ msgstr "Преименуване на файлове"
 #: batchop.rselectdeletemessage
 msgid "Select file to delete!"
 msgstr "Изберете файл за изтриване!"
+
+#: batchop.rselectlangscaption
+msgid "Select languages"
+msgstr "Изберете езици"
+
+#: batchop.rselectlangsprompt
+msgid "Choose interface languages"
+msgstr "Изберете езици на интерфейса"
 
 #: batchop.rselectrenamemessage
 msgid "Select file(s) to rename!"
@@ -1541,6 +1549,10 @@ msgstr "https://www.gnu.org/software/gettext/manual"
 #: tformpobatch.menulanguage.caption
 msgid "Language"
 msgstr "Език"
+
+#: tformpobatch.menupath.caption
+msgid "Path"
+msgstr "Път"
 
 #: tformpobatch.menutranslate.caption
 msgctxt "tformpobatch.menutranslate.caption"

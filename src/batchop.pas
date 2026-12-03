@@ -154,6 +154,10 @@ resourcestring
   rmemorytranslatedoneskipped = 'Done. %d translation(s) applied from memory, %d skipped.';
   rcancelledtranslation = 'Translation cancelled. %d entries updated.';
   rcancelledpath = 'Translation cancelled. %d translation(s) in %d file(s).';
+
+  rselectlangscaption = 'Select languages';
+  rselectlangsprompt = 'Choose interface languages';
+
   {%EndRegion}
 
 implementation
@@ -1125,7 +1129,7 @@ begin
       ReportMessage(rlangsconsoleerror, AConfirm);
       Exit;
     end;
-    if not SelectLanguages(Codes, [cqoEditable]) then
+    if not SelectLanguages(Codes, [cqoEditable], rselectlangscaption, rselectlangsprompt) then
       Exit;
   end;
   if Length(Codes) = 0 then

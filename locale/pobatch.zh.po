@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-20 18:49-0300\n"
+"PO-Revision-Date: 2026-12-03 23:14-0300\n"
 "Last-Translator: plaintool <astverskoy@gmail.com>\n"
 "Language-Team: \n"
 "Language: zh\n"
@@ -326,7 +326,7 @@ msgid "Remove fuzzy flag"
 msgstr "移除模糊标记"
 
 #: batchop.rrenameconfirm
-#, object-pascal-format, fuzzy, badformat
+#, object-pascal-format, badformat
 msgid ""
 "Rename the following %d file(s) using base name \"%s\"?\n"
 "\n"
@@ -352,6 +352,14 @@ msgstr "重命名文件"
 #: batchop.rselectdeletemessage
 msgid "Select file to delete!"
 msgstr "选择要删除的文件！"
+
+#: batchop.rselectlangscaption
+msgid "Select languages"
+msgstr "选择语言"
+
+#: batchop.rselectlangsprompt
+msgid "Choose interface languages"
+msgstr "选择界面语言"
 
 #: batchop.rselectrenamemessage
 msgid "Select file(s) to rename!"
@@ -1541,6 +1549,10 @@ msgstr "https://www.gnu.org/software/gettext/manual"
 #: tformpobatch.menulanguage.caption
 msgid "Language"
 msgstr "Language"
+
+#: tformpobatch.menupath.caption
+msgid "Path"
+msgstr "小路"
 
 #: tformpobatch.menutranslate.caption
 msgctxt "tformpobatch.menutranslate.caption"
