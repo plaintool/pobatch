@@ -34,3 +34,7 @@
 	path = libs/designkit
 	url = https://github.com/plainlib/designkit.git
 	branch = main
+[submodule "libs/netkit"]
+	path = libs/netkit
+	url = https://github.com/plainlib/netkit.git
+	branch = main

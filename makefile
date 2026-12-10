@@ -16,6 +16,7 @@ DEP_LPKS = \
     libs/darkmode/darkmode.lpk \
     libs/helpers/helpers.lpk \
     libs/toolkit/toolkit.lpk \
+    libs/netkit/netkit.lpk \
     libs/richmemo/richmemopackage.lpk \
     libs/richmemo/ide/richmemo_design.lpk \
     libs/richkit/richkit.lpk \

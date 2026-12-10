@@ -154,6 +154,9 @@ call :BuildComponent Helpers helpers main helpers.lpk "" %DO_PULL% %DO_BUILD%
 :: Build Toolkit
 call :BuildComponent Toolkit toolkit main toolkit.lpk "" %DO_PULL% %DO_BUILD%
 
+:: Build Netkit
+call :BuildComponent Netkit netkit main netkit.lpk "" %DO_PULL% %DO_BUILD%
+
 :: Build RichMemo
 call :BuildComponent RichMemo richmemo master "richmemopackage.lpk, ide\richmemo_design.lpk" "" %DO_PULL% %DO_BUILD%
 
