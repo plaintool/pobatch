@@ -1124,6 +1124,11 @@ msgstr ""
 msgid "New File(s) From Pot..."
 msgstr ""
 
+#: tformpobatch.apathopenfilecontent.caption
+msgctxt "tformpobatch.apathopenfilecontent.caption"
+msgid "Open File Content..."
+msgstr ""
+
 #: tformpobatch.apathremember.caption
 msgid "Remember Translations"
 msgstr ""

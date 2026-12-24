@@ -93,6 +93,7 @@ type
     AOpen: TAction;
     ANewWindow: TAction;
     ANew: TAction;
+    APathOpenFileContent: TAction;
     AWordWrapGrid: TAction;
     AWordWrapTranslatePanel: TAction;
     ASpellCheckTranslation: TAction;
@@ -162,6 +163,8 @@ type
     MenuEditPluralForm: TMenuItem;
     MenuHelpGNUgettext: TMenuItem;
     ContextTranslateFromMemory: TMenuItem;
+    ContextPathOpenFileContent: TMenuItem;
+    MenuPathOpenFileContent: TMenuItem;
     MenuTranslateRememberFile: TMenuItem;
     MenuTranslateRememberPath: TMenuItem;
     MenuViewColumnContext: TMenuItem;
@@ -349,6 +352,7 @@ type
     procedure ASaveExecute(Sender: TObject);
     procedure ASaveAsExecute(Sender: TObject);
     procedure AOpenPathExecute(Sender: TObject);
+    procedure APathOpenFileContentExecute(Sender: TObject);
     procedure AClosePathExecute(Sender: TObject);
     procedure AExitExecute(Sender: TObject);
     procedure AUndoChangesExecute(Sender: TObject);
@@ -1346,6 +1350,14 @@ end;
 procedure TformPoBatch.AClosePathExecute(Sender: TObject);
 begin
   ClosePath;
+end;
+
+procedure TformPoBatch.APathOpenFileContentExecute(Sender: TObject);
+begin
+  // Nothing to open without a current file
+  if FileName = string.Empty then
+    Exit;
+  TOS.OpenFileAsText(FileName);
 end;
 
 procedure TformPoBatch.AExitExecute(Sender: TObject);

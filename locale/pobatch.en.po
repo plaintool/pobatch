@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-03 23:14-0300\n"
+"PO-Revision-Date: 2026-12-25 09:32-0300\n"
 "Last-Translator: plaintool <astverskoy@gmail.com>\n"
 "Language-Team: \n"
 "Language: en\n"
@@ -1206,6 +1206,11 @@ msgstr "Delete File(s)"
 #: tformpobatch.apathnewfilesfrompot.caption
 msgid "New File(s) From Pot..."
 msgstr "New File(s) From Pot..."
+
+#: tformpobatch.apathopenfilecontent.caption
+msgctxt "tformpobatch.apathopenfilecontent.caption"
+msgid "Open File Content..."
+msgstr "Open File Content..."
 
 #: tformpobatch.apathremember.caption
 msgid "Remember Translations"

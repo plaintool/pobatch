@@ -749,6 +749,9 @@ object formPoBatch: TformPoBatch
       object MenuPathShowFileInExplorer: TMenuItem
         Action = APathShowFileInExplorer
       end
+      object MenuPathOpenFileContent: TMenuItem
+        Action = APathOpenFileContent
+      end
       object MenuPathRescan: TMenuItem
         Action = APathRescan
       end
@@ -1124,6 +1127,51 @@ object formPoBatch: TformPoBatch
       Caption = 'Sync File(s) With Pot'
       OnExecute = APathSyncFilesWithPotExecute
     end
+    object APathCopySource: TAction
+      Category = 'Path'
+      Caption = 'Copy Source To Empty'
+      OnExecute = APathCopySourceExecute
+    end
+    object APathClearFuzzy: TAction
+      Category = 'Path'
+      Caption = 'Clear Fuzzy Translations'
+      OnExecute = APathClearFuzzyExecute
+    end
+    object APathClearAll: TAction
+      Category = 'Path'
+      Caption = 'Clear All Translations'
+      OnExecute = APathClearAllExecute
+    end
+    object APathValidFiles: TAction
+      Category = 'Path'
+      Caption = 'Mark File(s) As Valid'
+      OnExecute = APathValidFilesExecute
+    end
+    object APathRenameFiles: TAction
+      Category = 'Path'
+      Caption = 'Rename File(s)'
+      OnExecute = APathRenameFilesExecute
+    end
+    object APathDeleteFiles: TAction
+      Category = 'Path'
+      Caption = 'Delete File(s)'
+      OnExecute = APathDeleteFilesExecute
+    end
+    object APathShowFileInExplorer: TAction
+      Category = 'Path'
+      Caption = 'Show File In Explorer...'
+      OnExecute = APathShowFileInExplorerExecute
+    end
+    object APathOpenFileContent: TAction
+      Category = 'Path'
+      Caption = 'Open File Content...'
+      OnExecute = APathOpenFileContentExecute
+    end
+    object APathRescan: TAction
+      Category = 'Path'
+      Caption = 'Rescan Path'
+      OnExecute = APathRescanExecute
+    end
     object ACheckEnabled: TAction
       Category = 'Checks'
       AutoCheck = True
@@ -1209,16 +1257,6 @@ object formPoBatch: TformPoBatch
       Caption = 'Newline mismatch (leading / trailing)'
       OnExecute = ACheckNewlinesExecute
     end
-    object APathCopySource: TAction
-      Category = 'Path'
-      Caption = 'Copy Source To Empty'
-      OnExecute = APathCopySourceExecute
-    end
-    object APathClearFuzzy: TAction
-      Category = 'Path'
-      Caption = 'Clear Fuzzy Translations'
-      OnExecute = APathClearFuzzyExecute
-    end
     object ATranslateSelected: TAction
       Category = 'Translate'
       Caption = 'Translate Selected'
@@ -1234,36 +1272,6 @@ object formPoBatch: TformPoBatch
       Category = 'Translate'
       Caption = 'Translate Missing In File(s)'
       OnExecute = APathTranslateMissingExecute
-    end
-    object APathClearAll: TAction
-      Category = 'Path'
-      Caption = 'Clear All Translations'
-      OnExecute = APathClearAllExecute
-    end
-    object APathValidFiles: TAction
-      Category = 'Path'
-      Caption = 'Mark File(s) As Valid'
-      OnExecute = APathValidFilesExecute
-    end
-    object APathRenameFiles: TAction
-      Category = 'Path'
-      Caption = 'Rename File(s)'
-      OnExecute = APathRenameFilesExecute
-    end
-    object APathDeleteFiles: TAction
-      Category = 'Path'
-      Caption = 'Delete File(s)'
-      OnExecute = APathDeleteFilesExecute
-    end
-    object APathShowFileInExplorer: TAction
-      Category = 'Path'
-      Caption = 'Show File In Explorer...'
-      OnExecute = APathShowFileInExplorerExecute
-    end
-    object APathRescan: TAction
-      Category = 'Path'
-      Caption = 'Rescan Path'
-      OnExecute = APathRescanExecute
     end
     object APathSelectAll: TAction
       Category = 'Path'
@@ -1920,6 +1928,9 @@ object formPoBatch: TformPoBatch
     object ContextPathShowFileInExplorer: TMenuItem
       Action = APathShowFileInExplorer
     end
+    object ContextPathOpenFileContent: TMenuItem
+      Action = APathOpenFileContent
+    end
     object ContextPathRescan: TMenuItem
       Action = APathRescan
     end
@@ -2025,6 +2036,7 @@ object formPoBatch: TformPoBatch
   end
   object Translate: TTranslate
     SourceLanguage = 'en'
+    TargetLanguage = 'en'
     AllowProxy = True
     History.MaxItems = 0
     OnGetParameter = TranslateGetParameter
@@ -2199,6 +2211,7 @@ object formPoBatch: TformPoBatch
           'CheckUpdates'
         )
       end>
+    CurrentLanguage = 'en'
     OnLanguageChanged = LocalizeMenuLanguageChanged
     Left = 552
     Top = 409
