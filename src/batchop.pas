@@ -1069,6 +1069,8 @@ var
   SortList: TStringList;
   ExistingList: string;
   HasExisting: boolean;
+  SkipExisting: boolean;
+  CaseResult: TModalResult;
   Statuses: TPOFileStatusArray;
 begin
   PotFileName := string.Empty;
@@ -1151,11 +1153,17 @@ begin
   end;
 
   // Confirm overwriting existing files once, for all languages together
+  SkipExisting := False;
   if HasExisting then
   begin
-    if AConfirm and (MessageDlg(rfilesexisttitle, Format(rfilesexistconfirm, [ExistingList]), mtConfirmation, mbYesNo, 0) <>
-      mrYes) then
-      Exit;
+    if AConfirm then
+    begin
+      CaseResult := MessageDlg(rfilesexisttitle, Format(rfilesexistconfirm, [ExistingList]), mtConfirmation, mbYesNoCancel, 0);
+      if CaseResult = mrCancel then
+        Exit;
+      if CaseResult = mrNo then
+        SkipExisting := True;
+    end;
   end;
 
   Screen.Cursor := crHourGlass;
@@ -1165,6 +1173,9 @@ begin
     LastCreatedFile := string.Empty;
     for i := 0 to High(Codes) do
     begin
+      // Skip files that already exist when the user chose not to overwrite them
+      if SkipExisting and FileExists(NewFileNames[i]) then
+        Continue;
       if AForm.CreatePoFileFromPot(PotFileName, Codes[i], NewFileName) then
       begin
         AForm.PoFiles.Add(NewFileName);
