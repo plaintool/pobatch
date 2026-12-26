@@ -1025,14 +1025,8 @@ begin
     if not Changed then
     begin
       // No local edits: reload silently so the editor matches the disk
-      if LoadFile(FFileName) then
-      begin
-        FillGrid;
-        FillGridHeaders;
-        UpdateTranslatePanel;
-        Changed := False;
-        StatusBar.Panels[0].Text := rfilereloaded;
-      end;
+      ReloadCurrentFile(FFileName);
+      StatusBar.Panels[0].Text := rfilereloaded;
     end
     else
     begin
@@ -1044,15 +1038,11 @@ begin
           // on the next save
           TakeFileSnapshot;
         mrNo:
+        begin
           // Reload: discard local changes and pick up the on-disk version
-          if LoadFile(FFileName) then
-          begin
-            FillGrid;
-            FillGridHeaders;
-            UpdateTranslatePanel;
-            Changed := False;
-            StatusBar.Panels[0].Text := rfilereloaded;
-          end;
+          ReloadCurrentFile(FFileName);
+          StatusBar.Panels[0].Text := rfilereloaded;
+        end;
           // mrCancel (or any other result): do nothing, ask again next time
         else
           ;
@@ -4309,6 +4299,7 @@ begin
     FillGrid;
     FillGridHeaders;
     UpdateTranslatePanel;
+    UpdateFileStatus(AFileName);
   end;
 end;
 
