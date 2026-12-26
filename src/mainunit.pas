@@ -329,9 +329,6 @@ type
     procedure ApplicationPropActivate(Sender: TObject);
     procedure ApplicationPropDeactivate(Sender: TObject);
     procedure ApplicationPropException(Sender: TObject; E: Exception);
-    procedure GridMouseMove(Sender: TObject; Shift: TShiftState; X, Y: integer);
-    procedure ListPathExit(Sender: TObject);
-    procedure LocalizeMenuLanguageChanged(Sender: TObject; const ALangCode: string);
     { Menu Events }
     procedure MenuViewTranslatePanelClick(Sender: TObject);
     procedure MenuViewHeadersClick(Sender: TObject);
@@ -485,6 +482,10 @@ type
     procedure MemoTranslationChange(Sender: TObject);
     procedure MemoPanelKeyDown(Sender: TObject; var Key: word; Shift: TShiftState);
     procedure SettingsFormClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure GridMouseMove(Sender: TObject; Shift: TShiftState; X, Y: integer);
+    procedure ListPathDblClick(Sender: TObject);
+    procedure ListPathExit(Sender: TObject);
+    procedure LocalizeMenuLanguageChanged(Sender: TObject; const ALangCode: string);
     procedure StatusBarMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
     procedure StatusBarMouseMove(Sender: TObject; Shift: TShiftState; X, Y: integer);
     {%EndRegion}
@@ -1065,12 +1066,6 @@ begin
     'Unhandled exception (' + E.ClassName + '): ' + E.Message + LineEnding + TOS.GetExceptionStackTrace(E));
   {$ENDIF}
   MessageDlg(APP_NAME, E.Message, mtWarning, [mbOK], 0);
-end;
-
-procedure TformPoBatch.GridMouseMove(Sender: TObject; Shift: TShiftState; X, Y: integer);
-begin
-  // Cancel a stuck selection drag in the grid
-  Grid.FixStuckSelection(Shift);
 end;
 
 {%EndRegion}
@@ -3043,19 +3038,6 @@ begin
   end;
 end;
 
-procedure TformPoBatch.ListPathExit(Sender: TObject);
-begin
-  // Force a full repaint so every selected item picks up the dim color
-  ListPath.Invalidate;
-end;
-
-procedure TformPoBatch.LocalizeMenuLanguageChanged(Sender: TObject; const ALangCode: string);
-begin
-  ConfigManager.RelocalizeConfigEditor;
-  Translate.RelocalizeSearchForm;
-  UpdateInterface;
-end;
-
 procedure TformPoBatch.FilterChange(Sender: TObject);
 begin
   // Reentrancy guard: fast typing fires OnChange while a previous pass is
@@ -3287,6 +3269,30 @@ begin
     TRichMemo(Sender).PasteWithLineEnding;
     Key := 0;
   end;
+end;
+
+procedure TformPoBatch.GridMouseMove(Sender: TObject; Shift: TShiftState; X, Y: integer);
+begin
+  // Cancel a stuck selection drag in the grid
+  Grid.FixStuckSelection(Shift);
+end;
+
+procedure TformPoBatch.ListPathDblClick(Sender: TObject);
+begin
+  APathOpenFileContent.Execute;
+end;
+
+procedure TformPoBatch.ListPathExit(Sender: TObject);
+begin
+  // Force a full repaint so every selected item picks up the dim color
+  ListPath.Invalidate;
+end;
+
+procedure TformPoBatch.LocalizeMenuLanguageChanged(Sender: TObject; const ALangCode: string);
+begin
+  ConfigManager.RelocalizeConfigEditor;
+  Translate.RelocalizeSearchForm;
+  UpdateInterface;
 end;
 
 procedure TformPoBatch.SettingsFormClose(Sender: TObject; var CloseAction: TCloseAction);

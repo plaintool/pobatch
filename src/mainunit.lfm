@@ -34,6 +34,7 @@ object formPoBatch: TformPoBatch
     TabOrder = 2
     Visible = False
     OnClick = ListPathClick
+    OnDblClick = ListPathDblClick
     OnDrawItem = ListPathDrawItem
     OnExit = ListPathExit
     OnKeyDown = ListPathKeyDown
